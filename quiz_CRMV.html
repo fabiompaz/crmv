@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Simulado CRMV-PA — Agente de Fiscalização (50 questões)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 18px; color:#111; }
+  h1 { font-size:1.3rem; margin-bottom:6px; }
+  .meta { margin-bottom:12px; color:#444; }
+  .card { border:1px solid #ddd; padding:14px; border-radius:8px; max-width:980px; }
+  .question { margin-bottom:12px; }
+  .options button { display:block; width:100%; text-align:left; padding:10px; margin:6px 0; border-radius:6px; border:1px solid #ccc; background:#fff; cursor:pointer; font-size:0.95rem; }
+  .options button:disabled { opacity:0.7; cursor:default; }
+  .correct { background:#e6f6ea; border-color:#6fcf86; }
+  .incorrect { background:#fdecea; border-color:#f09b9b; }
+  .explanation { margin-top:10px; padding:10px; background:#f8f8f8; border-radius:6px; font-size:0.95rem; }
+  #nextBtn { margin-top:12px; padding:10px 14px; border-radius:6px; border:none; background:#1976d2; color:white; cursor:pointer; }
+  #nextBtn.hidden { display:none; }
+  #progress { margin-top:10px; color:#333; }
+  #result { margin-top:12px; padding:12px; background:#fffbe6; border-radius:6px; border:1px solid #f0e8b8; }
+  footer { margin-top:20px; font-size:0.85rem; color:#666; }
+  @media (max-width:600px){ .card{ padding:10px } .options button{ font-size:0.9rem } }
+</style>
+</head>
+<body>
+  <h1>Simulado Interativo CRMV-PA — Agente de Fiscalização (50 questões)</h1>
+  <div class="meta">Formato: 5 alternativas (A–E). Clique na alternativa; veja se acertou; leia a explicação; depois clique <strong>Próxima Questão</strong>.</div>
+  <div class="card" id="card">
+    <div id="quiz"></div>
+    <div id="progress"></div>
+    <div id="result" class="hidden"></div>
+  </div>
+  <footer>Baseado no Edital CRMV-PA / Quadrix — questões focadas em legislação, procedimentos de fiscalização e responsabilidade técnica.</footer>
+
+<script>
+const questions = [
+  {
+    text: "Questão 1 — (Legislação) Qual lei dispõe especificamente sobre o exercício da Medicina Veterinária no Brasil?",
+    options: [
+      "A) Lei nº 8.078/1990",
+      "B) Lei nº 5.517/1968",
+      "C) Lei nº 12.527/2011",
+      "D) Lei nº 9.784/1999",
+      "E) Lei nº 13.709/2018"
+    ],
+    correct: 1,
+    explanation: "A Lei nº 5.517/1968 trata do exercício da Medicina Veterinária; as demais tratam de CDC, LAI, processo administrativo e LGPD, respectivamente."
+  },
+  {
+    text: "Questão 2 — (Legislação) A Lei que dispõe sobre o exercício da Zootecnia é:",
+    options: [
+      "A) Lei nº 5.550/1968",
+      "B) Lei nº 5.517/1968",
+      "C) Decreto nº 4.682/2003",
+      "D) Lei nº 8.027/1990",
+      "E) Lei nº 12.527/2011"
+    ],
+    correct: 0,
+    explanation: "A Lei nº 5.550/1968 disciplina o exercício da Zootecnia. A 5.517/1968 é para Medicina Veterinária."
+  },
+  {
+    text: "Questão 3 — (Decretos e normas) O Decreto que regulamentou inicialmente o exercício da Medicina Veterinária é o:",
+    options: [
+      "A) Decreto nº 4.682/2003",
+      "B) Decreto nº 467/1969",
+      "C) Decreto nº 5.053/2004",
+      "D) Decreto nº 7.724/2012",
+      "E) Decreto nº 3.800/2001"
+    ],
+    correct: 1,
+    explanation: "O Decreto nº 467/1969 dispõe sobre normas para a aplicação das Leis relativas à Medicina Veterinária."
+  },
+  {
+    text: "Questão 4 — (IN MAPA) A Instrução Normativa do MAPA que trata de fiscalização de produtos veterinários e suas condições é frequentemente citada nos procedimentos de fiscalização como:",
+    options: [
+      "A) IN nº 25 (ex.: registro e controle de produtos veterinários)",
+      "B) IN nº 7 (registro de alimentos)",
+      "C) IN nº 1 (sobre inspeção de frigoríficos)",
+      "D) IN nº 99 (rotulagem)",
+      "E) IN nº 200 (comércio exterior)"
+    ],
+    correct: 0,
+    explanation: "A IN nº 25 do MAPA é comumente referida em fiscalizações relacionadas à comercialização e validade de produtos veterinários."
+  },
+  {
+    text: "Questão 5 — (Responsabilidade Técnica) 'Responsabilidade técnica' em um estabelecimento de prestação de serviços veterinários significa:",
+    options: [
+      "A) O proprietário responder por todas as ações sem necessidade de profissional",
+      "B) A presença de um profissional habilitado que assume responsabilidade técnica pelas atividades",
+      "C) Uma etiqueta com nome do responsável colada na porta",
+      "D) Registro no INMETRO do estabelecimento",
+      "E) Somente contratação de prestadores sem vínculo formal"
+    ],
+    correct: 1,
+    explanation: "Responsabilidade técnica exige profissional habilitado (vínculo formal) que responde tecnicamente pelo estabelecimento, conforme leis e resoluções."
+  },
+  {
+    text: "Questão 6 — (Autos e termos) Qual documento é utilizado para formalizar irregularidades encontradas durante a fiscalização e pode originar autuação?",
+    options: [
+      "A) Termo de Compromisso Eleitoral",
+      "B) Termo de Constatação ou Auto de Infração",
+      "C) Declaração de Boa-Fé",
+      "D) Termo de Doação",
+      "E) Memorando Interno"
+    ],
+    correct: 1,
+    explanation: "O fiscal lavra Termo de Constatação, Termo de Fiscalização e, quando cabível, Auto de Infração para formalizar irregularidades."
+  },
+  {
+    text: "Questão 7 — (CFMV) As resoluções do CFMV regulam aspectos técnicos e éticos. Qual destas é uma fonte normativa usada em fiscalizações?",
+    options: [
+      "A) Resolução CFMV nº 867/2007",
+      "B) Resolução do CNJ",
+      "C) Portaria do INSS",
+      "D) Norma ABNT NBR 1",
+      "E) Decreto Municipal local"
+    ],
+    correct: 0,
+    explanation: "As resoluções do CFMV (por exemplo, 867/2007) contêm normas sobre procedimentos e ética profissional, usadas em fiscalizações do CRMV."
+  },
+  {
+    text: "Questão 8 — (Produtos veterinários) Na fiscalização de medicamentos veterinários, a ausência de registro no órgão competente pode resultar em:",
+    options: [
+      "A) Notificação e possível interdição/comercialização proibida",
+      "B) Aumento de estoque",
+      "C) Autorização tácita de venda",
+      "D) Apenas advertência sem efeito prático",
+      "E) Multa automática de 1% sobre o faturamento"
+    ],
+    correct: 0,
+    explanation: "Venda ou comercialização de produtos sem registro pode gerar autuação, apreensão e outras medidas administrativas."
+  },
+  {
+    text: "Questão 9 — (Fiscalização conjunta) Em ações conjuntas, o Agente de Fiscalização pode atuar com outros órgãos (Vigilância Sanitária, MAPA). A principal vantagem é:",
+    options: [
+      "A) Reduzir a segurança jurídica",
+      "B) Ampliar o alcance e eficácia da fiscalização sobre riscos à saúde pública",
+      "C) Substituir o trabalho do CRMV",
+      "D) Permitir atuação fora da lei",
+      "E) Eximir o responsável técnico de suas obrigações"
+    ],
+    correct: 1,
+    explanation: "A atuação conjunta fortalece o controle sobre riscos à saúde pública, evita duplicidade e permite ações integradas."
+  },
+  {
+    text: "Questão 10 — (Atestados e laudos) Ao receber denúncia anônima sobre exercício ilegal da medicina veterinária, o fiscal deve:",
+    options: [
+      "A) Ignorar por falta de identificação",
+      "B) Verificar a denúncia, vistoriar o local e, se confirmada, lavrar autos e encaminhar às instâncias competentes",
+      "C) Aplicar pena sem processo",
+      "D) Encaminhar apenas para a imprensa",
+      "E) Exigir pagamento do denunciante"
+    ],
+    correct: 1,
+    explanation: "Denúncias devem ser apuradas; se confirmadas, o fiscal deverá formalizar a irregularidade e adotar providências cabíveis."
+  },
+  {
+    text: "Questão 11 — (Documentação) Qual é a importância de manter registros (relatórios técnico-gerenciais) das fiscalizações?",
+    options: [
+      "A) Não têm valor jurídico",
+      "B) Servem de base para autuações, processos e acompanhamento administrativo e são exigidos pelo CRMV",
+      "C) Substituem a decisão judicial",
+      "D) Apenas para estatísticas internas",
+      "E) Impedem novas fiscalizações"
+    ],
+    correct: 1,
+    explanation: "Registros formam a base documental para medidas administrativas, recursos e histórico das ações de fiscalização."
+  },
+  {
+    text: "Questão 12 — (Canis e abrigos) Ao fiscalizar um canil municipal, o Agente deve verificar, entre outros, se há:",
+    options: [
+      "A) Registro da responsabilidade técnica e condições de bem-estar animal",
+      "B) Venda de bebidas alcoólicas",
+      "C) Presença de veterinários estrangeiros somente",
+      "D) Hospedagem para turistas",
+      "E) Certificado de qualidade ISO"
+    ],
+    correct: 0,
+    explanation: "Fiscalização de canis foca em responsabilidade técnica, condições de higiene, manejo e bem-estar animal."
+  },
+  {
+    text: "Questão 13 — (Atuação) A atuação do Agente de Fiscalização inclui orientar profissionais e empresas. Essa orientação tem caráter:",
+    options: [
+      "A) Punitivo apenas",
+      "B) Educativo e preventivo, sem afastar medidas punitivas se houver infração",
+      "C) Exclusivamente tributária",
+      "D) Substitutiva do papel do juiz",
+      "E) Irrelevante para o CRMV"
+    ],
+    correct: 1,
+    explanation: "Além de autuar, o fiscal orienta e esclarece para prevenir irregularidades; quando infração há, procede às medidas cabíveis."
+  },
+  {
+    text: "Questão 14 — (Autos) O Auto de Infração é destinado a:",
+    options: [
+      "A) Registrar infração administrativa e possibilitar a aplicação de penalidade",
+      "B) Registrar doações realizadas",
+      "C) Inscrever o estabelecimento em programas de promoção",
+      "D) Ser um documento interno sem validade externa",
+      "E) Substituir laudos periciais judiciais"
+    ],
+    correct: 0,
+    explanation: "O Auto de Infração formaliza a infração e fundamenta eventual penalidade administrativa."
+  },
+  {
+    text: "Questão 15 — (Jurisprudência) Segundo o edital, a jurisprudência pacificada dos tribunais superiores pode ser considerada para elaboração de itens desde que:",
+    options: [
+      "A) Publicada após a prova",
+      "B) Publicada até a data de publicação do edital",
+      "C) Não relacionada ao tema",
+      "D) Apenas se forem súmulas estaduais",
+      "E) Somente decisões municipais"
+    ],
+    correct: 1,
+    explanation: "O edital afirma que jurisprudência pacificada pode ser considerada desde que publicada até a data de publicação do edital."
+  },
+  {
+    text: "Questão 16 — (Processo administrativo) A Lei nº 9.784/1999 trata de:",
+    options: [
+      "A) Processo administrativo federal, estabelecendo regras para atos administrativos",
+      "B) Código de Defesa do Consumidor",
+      "C) Lei de acesso à informação",
+      "D) LGPD",
+      "E) Fiscalização sanitária"
+    ],
+    correct: 0,
+    explanation: "A Lei nº 9.784/1999 regula o processo administrativo no âmbito federal, sendo referência para procedimentos administrativos."
+  },
+  {
+    text: "Questão 17 — (Ética pública) A Lei nº 8.429/1992, mencionada no edital, trata de:",
+    options: [
+      "A) Proteção ao consumidor",
+      "B) Ato de improbidade administrativa",
+      "C) Direitos trabalhistas",
+      "D) Legislação sanitária",
+      "E) Trânsito"
+    ],
+    correct: 1,
+    explanation: "A Lei nº 8.429/1992 trata dos atos de improbidade administrativa e normas correlatas."
+  },
+  {
+    text: "Questão 18 — (Fiscalização de produtos) Durante vistoria em estabelecimento comercializando vacinas, o Agente encontra produto vencido. O procedimento imediato adequado é:",
+    options: [
+      "A) Ignorar se a quantidade for pequena",
+      "B) Apreender o produto, lavrar auto/termo e comunicar às autoridades competentes",
+      "C) Recolher apenas o lote mais recente",
+      "D) Solicitar ao proprietário doar os produtos",
+      "E) Aplicar multa sem registro documental"
+    ],
+    correct: 1,
+    explanation: "Produtos vencidos devem ser apreendidos e documentados por termo/auto; medidas administrativas são adotadas conforme legislação."
+  },
+  {
+    text: "Questão 19 — (Responsabilidade técnica) Um estabelecimento sem responsável técnico pode ser:",
+    options: [
+      "A) Regularizado posteriormente sem penalidade",
+      "B) Autuado e, dependendo da gravidade, interditado até regularização",
+      "C) Recomendado para prêmio",
+      "D) Aprovado para funcionar em caráter provisório indefinido",
+      "E) Isento de fiscalização"
+    ],
+    correct: 1,
+    explanation: "Ausência de responsável técnico é infração que pode ensejar autuação e até interdição até a regularização."
+  },
+  {
+    text: "Questão 20 — (Documentos fiscais) Na instauração de processo administrativo, os relatórios do fiscal devem ser:",
+    options: [
+      "A) Informais e orais",
+      "B) Documentados por escrito, claros e fundamentados",
+      "C) Guardados apenas em nota de rodapé",
+      "D) Publicados imediatamente sem análise",
+      "E) Excluídos após 30 dias"
+    ],
+    correct: 1,
+    explanation: "Relatórios devem ser escritos e fundamentados, integrando o processo administrativo com base probatória."
+  },
+  {
+    text: "Questão 21 — (Atuação com MAPA) Ao constatar irregularidade relacionada a produto de origem animal em agroindústria, o Agente deve:",
+    options: [
+      "A) Encaminhar relatório ao MAPA quando houver competência federal",
+      "B) Tomar decisão final sem comunicação",
+      "C) Liberar o estabelecimento sem restrição",
+      "D) Apagar registros do caso",
+      "E) Encaminhar apenas para a polícia"
+    ],
+    correct: 0,
+    explanation: "Quando há competência de órgãos federais (MAPA), o CRMV pode comunicar e atuar em conjunto conforme normas."
+  },
+  {
+    text: "Questão 22 — (Notificação) Notificação prévia ao responsável é importante porque:",
+    options: [
+      "A) Garante o contraditório e ampla defesa posteriormente no processo administrativo",
+      "B) É sempre dispensável",
+      "C) É um mero detalhe sem valor jurídico",
+      "D) Substitui a instauração de processo penal",
+      "E) Inibe a atuação do fiscal"
+    ],
+    correct: 0,
+    explanation: "Notificações e registros asseguram direito ao contraditório e ao devido processo administrativo."
+  },
+  {
+    text: "Questão 23 — (Princípios administrativos) Entre os princípios aplicáveis na atuação do Agente, destaca-se:",
+    options: [
+      "A) Isonomia, legalidade, finalidade, proporcionalidade e razoabilidade",
+      "B) Segredo absoluto e ausência de motivação",
+      "C) Autonomia sem responsabilidade",
+      "D) Prevalência do interesse privado",
+      "E) Imparcialidade apenas em âmbito judicial"
+    ],
+    correct: 0,
+    explanation: "A atuação administrativa obedece a princípios como legalidade, isonomia, finalidade, proporcionalidade e motivação."
+  },
+  {
+    text: "Questão 24 — (Registro de infração) Quem assina o Auto de Infração é geralmente:",
+    options: [
+      "A) O fiscal que constatou a infração, com identificação e fundamentação",
+      "B) Um terceiro qualquer",
+      "C) Somente o diretor do CRMV",
+      "D) O proprietário do estabelecimento",
+      "E) Um representante do consumidor"
+    ],
+    correct: 0,
+    explanation: "O fiscal que constatou a infração deve assinar o ato administrativo e identificar as razões da autuação."
+  },
+  {
+    text: "Questão 25 — (Punições) As penalidades administrativas possíveis incluem:",
+    options: [
+      "A) Advertência, multa, suspensão e interdição do estabelecimento",
+      "B) Prisão imediata aplicável pelo fiscal",
+      "C) Confisco arbitrário de bens do fiscal",
+      "D) Cancelamento extrajudicial de documentos pessoais",
+      "E) Aplicação de pena capital"
+    ],
+    correct: 0,
+    explanation: "As penalidades administrativas incluem advertências, multas, suspensão de atividades e, em casos, interdição."
+  },
+  {
+    text: "Questão 26 — (Atos praticados) O Termo de Constatação difere do Auto de Infração porque:",
+    options: [
+      "A) Termo documenta fatos; Auto impõe penalidade/formaliza infração",
+      "B) Termo é sempre posterior ao Auto",
+      "C) Auto é apenas informativo sem valor jurídico",
+      "D) Termo anula o Auto automaticamente",
+      "E) Não há diferença"
+    ],
+    correct: 0,
+    explanation: "Termo de Constatação descreve os fatos; Auto de Infração formaliza a infração e fundamenta penalidade."
+  },
+  {
+    text: "Questão 27 — (Fiscalização móvel) A manutenção básica dos veículos de fiscalização é importante para:",
+    options: [
+      "A) Garantir deslocamentos para vistorias e segurança das operações",
+      "B) Evitar viagens ao exterior",
+      "C) Substituir recursos humanos",
+      "D) Aumentar o consumo de combustível",
+      "E) Tornar a fiscalização mais lenta"
+    ],
+    correct: 0,
+    explanation: "Veículos em bom estado são essenciais para cumprir rotinas de fiscalização com segurança e eficiência."
+  },
+  {
+    text: "Questão 28 — (Responsabilidade técnica) Se um registro profissional (CRMV) do responsável técnico estiver vencido, o fiscal deve:",
+    options: [
+      "A) Ignorar, pois é burocracia",
+      "B) Verificar e adotar medidas administrativas, podendo autuar por ausência de regularidade",
+      "C) Regularizar o registro pelo estabelecimento",
+      "D) Conceder prazo indefinido sem registro",
+      "E) Transferir a responsabilidade ao cliente"
+    ],
+    correct: 1,
+    explanation: "A responsabilidade técnica exige registro válido; ausência ou irregularidade pode ensejar autuação."
+  },
+  {
+    text: "Questão 29 — (CNV/CFMV) Ao verificar exercício ilegal da profissão, o procedimento adequado é:",
+    options: [
+      "A) Encaminhar para providências administrativas, inclusive autuação e representação ao CFMV/órgãos competentes",
+      "B) Resolver sem registro",
+      "C) Ajudar na prática ilegal se for vantajoso",
+      "D) Ignorar denúncias",
+      "E) Manter silêncio para evitar conflitos"
+    ],
+    correct: 0,
+    explanation: "Exercício ilegal deve ser apurado, formalizado e comunicado às instâncias competentes para responsabilização."
+  },
+  {
+    text: "Questão 30 — (Relatórios) Relatórios técnico-gerenciais devem ser encaminhados para:",
+    options: [
+      "A) Gerência Administrativa ou Diretoria Executiva, conforme o caso",
+      "B) Apenas ao autor da denúncia",
+      "C) Publicação imediata em redes sociais",
+      "D) Exclusivamente ao público",
+      "E) Arquivamento secreto sem leitura"
+    ],
+    correct: 0,
+    explanation: "Relatórios devem subsidiar decisões internas do CRMV, sendo encaminhados às gerências e diretorias competentes."
+  },
+  {
+    text: "Questão 31 — (Produtos vencidos) Comercializar produtos veterinários com validade vencida configura risco principalmente a:",
+    options: [
+      "A) Saúde pública e bem-estar animal",
+      "B) Crescimento econômico do estabelecimento",
+      "C) Promoção de vendas",
+      "D) Relação com fornecedores apenas",
+      "E) Aumento da fiscalização"
+    ],
+    correct: 0,
+    explanation: "Produtos vencidos podem prejudicar a saúde pública e dos animais; por isso são alvo de apreensão e autuação."
+  },
+  {
+    text: "Questão 32 — (Atendimento) Em fiscalização, a postura adequada do agente ao lidar com o público é:",
+    options: [
+      "A) Cortesia, transparência e clareza nas informações",
+      "B) Agressividade para intimidar",
+      "C) Indiferença total",
+      "D) Promover interesses pessoais",
+      "E) Mantê-lo no escuro"
+    ],
+    correct: 0,
+    explanation: "Atendimento cortês e informativo contribui para a efetividade da fiscalização e diminui conflitos."
+  },
+  {
+    text: "Questão 33 — (Controle documental) A digitalização de documentos é recomendada porque:",
+    options: [
+      "A) Facilita gestão, acesso e armazenamento seguro",
+      "B) Substitui a necessidade de registros originais em qualquer situação",
+      "C) Impede auditoria",
+      "D) Aumenta o risco sem benefícios",
+      "E) Torna documentos ilegíveis"
+    ],
+    correct: 0,
+    explanation: "Digitalizar documentos melhora organização e preservação, sendo prática recomendada para gestão documental."
+  },
+  {
+    text: "Questão 34 — (Sujeito passivo em infrações) Nas infrações de competência do CRMV, o sujeito passivo das sanções pode ser:",
+    options: [
+      "A) Apenas pessoas físicas",
+      "B) Pessoas físicas ou jurídicas responsáveis pela atividade irregular",
+      "C) Apenas estrangeiros",
+      "D) Exclusivamente o fiscal",
+      "E) Apenas o proprietário do imóvel público"
+    ],
+    correct: 1,
+    explanation: "Tanto pessoas físicas (profissionais) quanto jurídicas (estabelecimentos) podem ser responsabilizadas administrativamente."
+  },
+  {
+    text: "Questão 35 — (Controle de pragas e segurança) Em uma clínica, falta de controle de pragas pode acarretar:",
+    options: [
+      "A) Medidas administrativas e risco sanitário",
+      "B) Aumento no número de clientes",
+      "C) Reconhecimento por boas práticas",
+      "D) Redução de custos",
+      "E) Isenção de responsabilidade"
+    ],
+    correct: 0,
+    explanation: "Falta de controle de pragas compromete higiene e segurança, ensejando autuações e medidas sanitárias."
+  },
+  {
+    text: "Questão 36 — (Competências) O Agente de Fiscalização tem competência para:",
+    options: [
+      "A) Fiscalizar o exercício profissional e a regularidade técnica dos serviços veterinários no estado",
+      "B) Legislar em âmbito federal",
+      "C) Julgar processos criminais",
+      "D) Conceder registro profissional (essa é atribuição do CRMV central)",
+      "E) Exercer advocacia"
+    ],
+    correct: 0,
+    explanation: "O Agente atua na fiscalização de serviços e exercício profissional; outras atribuições como legislar ou julgar não são suas."
+  },
+  {
+    text: "Questão 37 — (CFMV Resoluções) A Resolução CFMV que define normas sobre responsabilidade técnica pode ser usada como referência na fiscalização porque:",
+    options: [
+      "A) Estabelece parâmetros técnicos e éticos aplicáveis aos profissionais",
+      "B) É uma lei federal com força de Constituição",
+      "C) É apenas uma sugestão sem valor",
+      "D) Trata de comércio exterior",
+      "E) É exclusivamente interna"
+    ],
+    correct: 0,
+    explanation: "Resoluções do CFMV complementam a legislação e orientam parâmetros técnicos a serem observados na fiscalização."
+  },
+  {
+    text: "Questão 38 — (Provas e perícia) Em caso de dúvidas técnicas sobre procedimentos clínicos, o fiscal deve:",
+    options: [
+      "A) Solicitar parecer técnico ou perícia e registrar em relatório",
+      "B) Punir sem investigação",
+      "C) Encaminhar ao Ministério Público sem fundamento",
+      "D) Resolver por redes sociais",
+      "E) Requisitar testemunhos informais sem registro"
+    ],
+    correct: 0,
+    explanation: "Dúvidas técnicas exigem parecer ou perícia técnica, devidamente documentados para instrução do processo."
+  },
+  {
+    text: "Questão 39 — (LGPD) Ao coletar dados durante fiscalização (nome, CPF), o Agente deve observar a LGPD. Isso implica:",
+    options: [
+      "A) Tratar os dados conforme finalidade, segurança e confidencialidade",
+      "B) Publicar os dados livremente",
+      "C) Repassar todos os dados a terceiros sem controle",
+      "D) Apagar imediatamente todos os registros",
+      "E) Usar dados apenas para fins de marketing"
+    ],
+    correct: 0,
+    explanation: "A LGPD exige tratamento adequado, minimização e proteção dos dados pessoais coletados em fiscalizações."
+  },
+  {
+    text: "Questão 40 — (Atuação em eventos) Ao fiscalizar evento com animais, é essencial verificar:",
+    options: [
+      "A) Condições de manejo, documentação, bem-estar e responsabilidade técnica",
+      "B) Preços de ingressos apenas",
+      "C) Cor dos banners",
+      "D) Número de vendedores ambulantes sem relação",
+      "E) Marketing do evento"
+    ],
+    correct: 0,
+    explanation: "Eventos com animais demandam fiscalização sobre bem-estar animal, documentação e presença de responsável técnico."
+  },
+  {
+    text: "Questão 41 — (Prazo de validade edital) Segundo o edital, legislação e julgados com entrada em vigor após a publicação do edital:",
+    options: [
+      "A) Não serão objeto de avaliação, salvo quando complementares a tópico previsto",
+      "B) Sempre serão cobrados",
+      "C) Substituem o edital",
+      "D) Não existem alterações possíveis",
+      "E) Serão automaticamente incluídos sem aviso"
+    ],
+    correct: 0,
+    explanation: "O edital disciplina que alterações posteriores não serão objeto de avaliação, salvo quando complementares a tópico já previsto."
+  },
+  {
+    text: "Questão 42 — (Comunicação) A produção de conteúdo oficial em redes sociais do CRMV deve observar:",
+    options: [
+      "A) Linguagem institucional, precisão e cuidado com informações técnicas",
+      "B) Humor irrestrito",
+      "C) Divulgação de dados pessoais sem permissão",
+      "D) Postagens sem revisão técnica",
+      "E) Conteúdo não relacionado ao órgão"
+    ],
+    correct: 0,
+    explanation: "Comunicação oficial exige linguagem institucional e precisão, sobretudo em temas técnicos e de saúde pública."
+  },
+  {
+    text: "Questão 43 — (Fiscalização de agroindústrias) Uma das exigências em agroindústrias de produtos de origem animal é:",
+    options: [
+      "A) Registro ou cadastramento e comprovação de responsabilidade técnica",
+      "B) Funcionamento sem registro",
+      "C) Venda exclusiva a atacadistas",
+      "D) Ausência de responsável técnico para pequenos produtores",
+      "E) Fim automático da fiscalização"
+    ],
+    correct: 0,
+    explanation: "Agroindústrias precisam registro/cadastramento e responsável técnico para garantir conformidade sanitária."
+  },
+  {
+    text: "Questão 44 — (Relatórios complementares) Ao lavrar um Auto de Infração, o fiscal deve:",
+    options: [
+      "A) Indicar a fundamentação legal, descrição clara dos fatos e provas colhidas",
+      "B) Usar linguagem vaga sem referências",
+      "C) Deixar de indicar o responsável",
+      "D) Anexar apenas fotos sem descrição",
+      "E) Não permitir defesa"
+    ],
+    correct: 0,
+    explanation: "Auto deve conter fundamentação legal e descrição precisa dos fatos para garantir validade e possibilitar defesa."
+  },
+  {
+    text: "Questão 45 — (Heteroidentificação e cotas) O edital prevê reserva de vagas (PN, PI, PQ). Isso implica:",
+    options: [
+      "A) Existência de políticas de ações afirmativas conforme legislação aplicável",
+      "B) Seleção aleatória sem critérios",
+      "C) Afastamento de candidatos",
+      "D) Vagas apenas para estrangeiros",
+      "E) Não considerar documentos comprobatórios"
+    ],
+    correct: 0,
+    explanation: "Edital prevê reserva de vagas e procedimentos de verificação de documentação conforme legislação vigente."
+  },
+  {
+    text: "Questão 46 — (Recursos) O prazo para interposição de recurso contra fases do concurso é, normalmente, conforme edital:",
+    options: [
+      "A) Dois dias úteis a partir do 1º dia útil subsequente à divulgação",
+      "B) Um ano após a prova",
+      "C) Não há prazo",
+      "D) Somente após contratação",
+      "E) Quinze dias antes da prova"
+    ],
+    correct: 0,
+    explanation: "O edital estabelece prazo de dois dias úteis para interpor recurso a partir do 1º dia útil subsequente."
+  },
+  {
+    text: "Questão 47 — (Ética) Ao atuar, o Agente deve observar princípios éticos. Um comportamento antiético seria:",
+    options: [
+      "A) Receber vantagem indevida para omitir irregularidade",
+      "B) Agir com transparência e imparcialidade",
+      "C) Registrar todos os fatos com rigor técnico",
+      "D) Orientar o regular cumprimento da lei",
+      "E) Respeitar direitos do investigado"
+    ],
+    correct: 0,
+    explanation: "Receber vantagem indevida é conduta antiética e pode configurar crime e improbidade."
+  },
+  {
+    text: "Questão 48 — (Notificação de imagem da prova) Segundo o edital, a imagem da folha de respostas é disponibilizada por quanto tempo?",
+    options: [
+      "A) Até 60 dias corridos da divulgação do resultado final",
+      "B) Indefinidamente",
+      "C) Nunca",
+      "D) Apenas um dia",
+      "E) Somente por requisição judicial"
+    ],
+    correct: 0,
+    explanation: "O edital prevê a disponibilização da imagem da folha de respostas até 60 dias corridos após o resultado final."
+  },
+  {
+    text: "Questão 49 — (Interdição) A interdição cautelar de estabelecimento pode ocorrer quando:",
+    options: [
+      "A) Há risco iminente à saúde pública ou ao bem-estar animal",
+      "B) O estabelecimento tem boa documentação",
+      "C) Em qualquer hipótese sem fundamentação",
+      "D) Somente mediante ordem judicial sem constatação",
+      "E) Para benefício do proprietário"
+    ],
+    correct: 0,
+    explanation: "Interdição cautelar visa impedir risco iminente; deve ser fundamentada e proporcional."
+  },
+  {
+    text: "Questão 50 — (Relatórios finais) Ao concluir a ação fiscal, o agente deve encaminhar relatório técnico que contenha, entre outros:",
+    options: [
+      "A) Descrição dos fatos, evidências, fundamentação legal e recomendações",
+      "B) Apenas opinião pessoal sem prova",
+      "C) Fotos sem contexto",
+      "D) Apenas anotações manuscritas não assinadas",
+      "E) Informação incompleta sem data"
+    ],
+    correct: 0,
+    explanation: "Relatório final deve ser técnico, fundamentado e documentar as evidências e recomendações cabíveis."
+  }
+]; // fecha array de questões
+
+/* ----------------------------
+   Lógica do quiz (não editar)
+   ---------------------------- */
+let current = 0;
+let score = 0;
+let answered = false;
+
+const quizEl = document.getElementById('quiz');
+const progressEl = document.getElementById('progress');
+const resultEl = document.getElementById('result');
+
+function renderQuestion() {
+  const q = questions[current];
+  answered = false;
+  quizEl.innerHTML = '';
+
+  const qDiv = document.createElement('div');
+  qDiv.className = 'question';
+  qDiv.innerHTML = `<strong>Q${current+1}.</strong> ${q.text}`;
+  quizEl.appendChild(qDiv);
+
+  const optsDiv = document.createElement('div');
+  optsDiv.className = 'options';
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerText = opt;
+    btn.onclick = () => selectOption(idx, btn);
+    optsDiv.appendChild(btn);
+  });
+  quizEl.appendChild(optsDiv);
+
+  const expl = document.createElement('div');
+  expl.id = 'explanation';
+  expl.className = 'explanation hidden';
+  quizEl.appendChild(expl);
+
+  const nextBtn = document.createElement('button');
+  nextBtn.id = 'nextBtn';
+  nextBtn.className = 'hidden';
+  nextBtn.innerText = (current < questions.length-1) ? 'Próxima Questão' : 'Ver Resultado';
+  nextBtn.onclick = nextQuestion;
+  quizEl.appendChild(nextBtn);
+
+  updateProgress();
+}
+
+function selectOption(idx, btnClicked) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const expl = document.getElementById('explanation');
+  const btns = document.querySelectorAll('.options button');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.correct) b.classList.add('correct');
+    if (i === idx && i !== q.correct) b.classList.add('incorrect');
+  });
+  if (idx === q.correct) score++;
+
+  let html = '';
+  html += (idx === q.correct) ? "<strong style='color:green'>✔ Acertou!</strong><br>" : "<strong style='color:red'>✘ Errou!</strong><br>";
+  html += `<em>Resposta certa: ${q.options[q.correct]}</em><br><br>`;
+  html += q.explanation;
+  expl.innerHTML = html;
+  expl.classList.remove('hidden');
+
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function updateProgress() {
+  progressEl.innerText = `Questão ${current+1} de ${questions.length}`;
+}
+
+function showResult() {
+  quizEl.innerHTML = '';
+  const pct = Math.round((score / questions.length) * 100);
+  resultEl.classList.remove('hidden');
+  resultEl.innerHTML = `<h3>Resultado Final</h3>
+    <p>Você acertou <strong>${score}</strong> de <strong>${questions.length}</strong> questões — <strong>${pct}%</strong>.</p>
+    <p><button onclick="review()">Rever questões</button> &nbsp; <button onclick="restart()">Refazer simulado</button></p>`;
+  resultEl.scrollIntoView({behavior:'smooth'});
+}
+
+function review() {
+  current = 0;
+  score = 0;
+  renderQuestion();
+  resultEl.classList.add('hidden');
+}
+
+function restart() {
+  current = 0;
+  score = 0;
+  renderQuestion();
+  resultEl.classList.add('hidden');
+}
+
+// inicializa
+renderQuestion();
+</script>
+</body>
+</html>
